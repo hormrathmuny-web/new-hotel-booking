@@ -1,0 +1,78 @@
+export const roomCatalog = [
+  {
+    id: 1,
+    type: "Standard",
+    name: "Standard Room",
+    price: 25,
+    inventory: 6,
+    maxAdults: 2,
+    maxChildren: 1,
+    size: "24 m²",
+    description: "A calm, comfortable room with the essentials for an easy stay.",
+    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85",
+    photos: [
+      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85",
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85",
+    ],
+    amenities: ["Queen bed", "Air conditioning", "Wi-Fi", "Private bathroom", "Work desk"],
+  },
+  {
+    id: 2,
+    type: "Deluxe",
+    name: "Deluxe Double Room",
+    price: 45,
+    inventory: 4,
+    maxAdults: 2,
+    maxChildren: 2,
+    size: "32 m²",
+    description: "A little more space to stretch out, with a comfortable sitting area.",
+    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85",
+    photos: [
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85",
+      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=85",
+    ],
+    amenities: ["King bed", "Sitting area", "Air conditioning", "Wi-Fi", "Private bathroom", "Tea & coffee"],
+  },
+  {
+    id: 3,
+    type: "Suite",
+    name: "Garden Suite",
+    price: 80,
+    inventory: 2,
+    maxAdults: 2,
+    maxChildren: 2,
+    size: "48 m²",
+    description: "A separate lounge and a little extra room to make yourself at home.",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",
+    photos: [
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",
+      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=85",
+    ],
+    amenities: ["King bed", "Separate lounge", "Air conditioning", "Wi-Fi", "Private bathroom", "Mini fridge"],
+  },
+  {
+    id: 4,
+    type: "Family",
+    name: "Family Room",
+    price: 95,
+    inventory: 3,
+    maxAdults: 3,
+    maxChildren: 3,
+    size: "56 m²",
+    description: "Room for the whole family, with flexible sleeping space and room to unwind.",
+    image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1400&q=85",
+    photos: [
+      "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1400&q=85",
+      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=85",
+    ],
+    amenities: ["King bed + twin beds", "Family seating area", "Air conditioning", "Wi-Fi", "Private bathroom", "Mini fridge"],
+  },
+];
+
+export function getRoomById(id) {
+  return roomCatalog.find((room) => room.id === Number(id));
+}

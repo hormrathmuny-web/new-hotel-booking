@@ -1,0 +1,94 @@
+.page {
+  --ink: #26332e;
+  --green: #405c4c;
+  --paper: #f7f6f1;
+  min-height: 100vh;
+  padding: 0 8% 90px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.header {
+  display: flex;
+  height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e3e5dd;
+}
+
+.brand {
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -.06em;
+  text-decoration: none;
+}
+
+.brand span { color: #78877d; font-weight: 400; }
+.backLink { border: 0; color: var(--green); background: none; font-size: 11px; text-decoration: none; cursor: pointer; }
+.intro { max-width: 800px; margin: 76px auto 37px; text-align: center; }
+.kicker { margin: 0 0 16px; color: #7d9383; font-size: 9px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+.intro h1, .bookingIntro h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(52px, 7vw, 82px); font-weight: 400; line-height: .97; letter-spacing: -.055em; }
+.intro h1 em, .bookingIntro h1 em { color: #839381; font-weight: 400; }
+.intro > p:last-child, .bookingIntro > p:not(.kicker) { margin: 18px 0 0; color: #758079; font-size: 12px; line-height: 1.7; }
+.roomList { max-width: 850px; margin: 0 auto; border-top: 1px solid #d9ddd5; }
+.roomCard { display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 20px; padding: 25px 10px; border-bottom: 1px solid #d9ddd5; }
+.roomNumber { color: #8c9a8e; font-family: Georgia, 'Times New Roman', serif; font-size: 14px; }
+.roomCard h2, .selectedRoom h2 { margin: 0 0 6px; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 400; }
+.roomCard p { margin: 0; color: #758079; font-size: 10px; }
+.price { margin: 0; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 23px; white-space: nowrap; }
+.price span { color: #758079; font-family: Arial, Helvetica, sans-serif; font-size: 9px; }
+.roomCard > a { display: inline-flex; align-items: center; gap: 15px; padding: 12px 15px; color: white; background: var(--green); font-size: 9px; text-decoration: none; white-space: nowrap; }
+.bookingLayout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 8%; max-width: 990px; margin: 90px auto 0; align-items: start; }
+.bookingIntro { padding-top: 28px; }
+.bookingIntro h1 { font-size: clamp(48px, 5.7vw, 70px); }
+.bookingIntro .backLink { display: inline-block; margin-top: 30px; padding: 0; }
+.formPanel { padding: 30px; background: white; box-shadow: 0 10px 40px #354a3b0c; }
+.selectedRoom { display: flex; align-items: end; justify-content: space-between; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid #e6e8e1; }
+.selectedRoom .kicker { margin-bottom: 8px; }
+.selectedRoom h2 { margin-bottom: 0; font-size: 22px; }
+.form { display: grid; gap: 17px; padding-top: 23px; }
+.form label { display: grid; gap: 8px; color: #526057; font-size: 10px; font-weight: 600; }
+.form input, .form select { width: 100%; min-height: 43px; padding: 10px 11px; border: 1px solid #dce1da; border-radius: 0; outline: none; color: var(--ink); background: #fff; font: inherit; font-size: 12px; }
+.form input:focus, .form select:focus { border-color: #728a77; box-shadow: 0 0 0 2px #728a771f; }
+.fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.total { display: flex; align-items: center; justify-content: space-between; padding: 15px 0 4px; border-top: 1px solid #e6e8e1; color: #758079; font-size: 10px; }
+.total strong { color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 400; }
+.submitButton { display: flex; min-height: 46px; align-items: center; justify-content: space-between; padding: 0 16px; border: 0; color: white; background: var(--green); font-size: 10px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.submitButton:hover, .roomCard > a:hover { background: #31493b; }
+.message { margin: 0; padding: 12px; color: #405c4c; background: #eef2e9; font-size: 11px; line-height: 1.6; }
+.confirmationPanel { padding: 30px; background: white; box-shadow: 0 10px 40px #354a3b0c; }
+.confirmationPanel h2 { margin: 0 0 20px; font-family: Georgia, 'Times New Roman', serif; font-size: 27px; font-weight: 400; }
+.confirmationReference { display: flex; align-items: center; justify-content: space-between; padding: 13px; color: #5f6e64; background: #eef2e9; font-size: 10px; }
+.confirmationReference strong { color: var(--green); letter-spacing: .08em; }
+.confirmationDetails { display: grid; gap: 0; margin: 18px 0; }
+.confirmationDetails div { display: flex; justify-content: space-between; gap: 15px; padding: 11px 0; border-bottom: 1px solid #e6e8e1; font-size: 10px; }
+.confirmationDetails dt { color: #758079; }
+.confirmationDetails dd { margin: 0; text-align: right; }
+.cancelButton { padding: 11px 13px; border: 1px solid #b25b53; color: #a44840; background: white; font-size: 10px; cursor: pointer; }
+.cancelButton:hover { color: white; background: #a44840; }
+.demoNote { margin: 15px 0; color: #8b948d; font-size: 9px; line-height: 1.7; }
+
+@media (max-width: 700px) {
+  .page { padding: 0 6% 65px; }
+  .header { height: 72px; }
+  .intro { margin: 60px auto 28px; }
+  .roomCard { grid-template-columns: 30px 1fr auto; gap: 12px; padding: 20px 0; }
+  .roomCard > a { grid-column: 2 / -1; justify-self: start; }
+  .roomCard h2 { font-size: 18px; }
+  .price { font-size: 19px; }
+  .bookingLayout { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
+  .bookingIntro { padding-top: 0; }
+  .bookingIntro .backLink { margin-top: 18px; }
+  .formPanel { padding: 22px 17px; }
+}
+
+@media (max-width: 390px) {
+  .roomCard { grid-template-columns: 23px 1fr; }
+  .roomCard .price { grid-column: 2; }
+  .roomCard > a { grid-column: 2; }
+  .fieldRow { grid-template-columns: 1fr; }
+  .selectedRoom { align-items: flex-start; flex-direction: column; }
+}
