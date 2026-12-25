@@ -2,8 +2,8 @@ import HallBookingForm from "./hall-booking-form";
 import { getHallCatalog } from "@/services/hall-service";
 
 export const metadata = {
-  title: "Events & Hall Booking | StayEase",
-  description: "Plan a wedding, conference or gathering at StayEase. Request a tailored hall quotation.",
+  title: "Events & Hall Booking",
+  description: "Plan a wedding, conference or gathering. Request a tailored hall quotation.",
 };
 
 export const dynamic = "force-dynamic";

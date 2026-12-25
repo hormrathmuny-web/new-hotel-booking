@@ -129,7 +129,7 @@ export default function HallBookingForm({ catalog, loadError }) {
         <div className={styles.heroShade} />
         <div className={styles.heroCopy}><p className={styles.eyebrow}>GATHER WELL · CELEBRATE BEAUTIFULLY</p><h1>Make room<br />for <em>something special.</em></h1><p>From a thoughtful meeting to a once-in-a-lifetime celebration, find a setting that brings everyone together.</p><a href="#event-planner" className={styles.heroLink}>Plan Event <span>↓</span></a></div>
       </section>
-      <section className={styles.intro}><p className={styles.eyebrow}>EVENTS AT STAYEASE</p><h2>Spaces for every<br /><em>kind of gathering.</em></h2><p>Tell us what you’re planning. We’ll help shape the room, the details and the experience around it.</p></section>
+      <section className={styles.intro}><p className={styles.eyebrow}>EVENTS AT THE HOTEL</p><h2>Spaces for every<br /><em>kind of gathering.</em></h2><p>Tell us what you’re planning. We’ll help shape the room, the details and the experience around it.</p></section>
       {venues.length === 0 && <p className={styles.error} role="alert">Event spaces will appear here once the hotel team adds them.</p>}
       <section className={styles.venueGrid} aria-label="Event venues">
         {venues.map((item) => <article className={styles.venueCard} key={item.id}>

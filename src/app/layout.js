@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { getSiteContent } from "@/services/site-service";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -11,10 +12,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "StayEasy Hotel",
-  description: "Rooms, dining, celebrations, and local discoveries at StayEasy Hotel.",
-};
+export async function generateMetadata() {
+  const content = await getSiteContent().catch(() => null);
+  const hotelName = content?.settings?.hotelName?.trim() || "StayEasy";
+
+  return {
+    title: { default: hotelName, template: `%s | ${hotelName}` },
+    description: `Rooms, dining, celebrations, and local discoveries at ${hotelName}.`,
+  };
+}
 
 export default function RootLayout({ children }) {
   return (

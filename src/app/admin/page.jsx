@@ -68,9 +68,14 @@ export default function AdminPage() {
   const [formError, setFormError] = useState("");
   const [siteForm, setSiteForm] = useState({
     hotelName: "", address: "", phone: "", email: "",
-    heroFile: null, storyFile: null, gatheringFile: null,
-    removeHero: false, removeStory: false, removeGathering: false,
+    heroFile: null, storyFile: null, gatheringFile: null, attractionsHeroFile: null,
+    removeHero: false, removeStory: false, removeGathering: false, removeAttractionsHero: false,
   });
+  const [attractionsHeroPreview, setAttractionsHeroPreview] = useState("");
+
+  useEffect(() => () => {
+    if (attractionsHeroPreview) URL.revokeObjectURL(attractionsHeroPreview);
+  }, [attractionsHeroPreview]);
 
   useEffect(() => {
     let active = true;
@@ -330,9 +335,11 @@ export default function AdminPage() {
       if (siteForm.heroFile) formData.append("hero_image", siteForm.heroFile);
       if (siteForm.storyFile) formData.append("story_image", siteForm.storyFile);
       if (siteForm.gatheringFile) formData.append("gathering_image", siteForm.gatheringFile);
+      if (siteForm.attractionsHeroFile) formData.append("attractions_hero_image", siteForm.attractionsHeroFile);
       if (siteForm.removeHero) formData.append("remove_hero_image", "1");
       if (siteForm.removeStory) formData.append("remove_story_image", "1");
       if (siteForm.removeGathering) formData.append("remove_gathering_image", "1");
+      if (siteForm.removeAttractionsHero) formData.append("remove_attractions_hero_image", "1");
       const saved = await updateAdminSiteSettings(formData);
       setData((current) => ({ ...current, site: current.site ? { ...current.site, settings: saved } : { settings: saved, experiences: [], gallery: [] } }));
       setSiteForm((current) => ({
@@ -340,12 +347,15 @@ export default function AdminPage() {
         heroFile: null,
         storyFile: null,
         gatheringFile: null,
+        attractionsHeroFile: null,
         removeHero: false,
         removeStory: false,
         removeGathering: false,
+        removeAttractionsHero: false,
       }));
+      setAttractionsHeroPreview("");
       event.target.reset();
-      flash("Hotel settings saved.");
+      flash(siteForm.attractionsHeroFile ? "Attractions hero image updated." : "Hotel settings saved.");
     } catch (error) {
       setFormError(firstErrorMessage(error, "The hotel settings could not be saved."));
     } finally {
@@ -645,12 +655,20 @@ export default function AdminPage() {
                     <label>Gathering image<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setSiteForm({ ...siteForm, gatheringFile: event.target.files?.[0] || null })} /></label>
                     {data.site?.settings?.gatheringImage && <label className={styles.checkLabelInline}><input type="checkbox" checked={siteForm.removeGathering} onChange={(event) => setSiteForm({ ...siteForm, removeGathering: event.target.checked })} />Remove current gathering image</label>}
                   </div>
+                  <div className={styles.imageField}>
+                    <label>Attractions hero image<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => {
+                      const file = event.target.files?.[0] || null;
+                      setSiteForm({ ...siteForm, attractionsHeroFile: file, removeAttractionsHero: false });
+                      setAttractionsHeroPreview(file ? URL.createObjectURL(file) : "");
+                    }} /></label>
+                    {data.site?.settings?.attractionsHeroImage && <label className={styles.checkLabelInline}><input type="checkbox" checked={siteForm.removeAttractionsHero} onChange={(event) => setSiteForm({ ...siteForm, removeAttractionsHero: event.target.checked })} />Remove current Attractions hero image</label>}
+                  </div>
                 </div>
                 <div className={styles.sitePreviews}>
-                  {[["Hero", data.site?.settings?.heroImage], ["Story", data.site?.settings?.storyImage], ["Gathering", data.site?.settings?.gatheringImage]].map(([label, image]) => image && <div key={label}><span>{label}</span><div style={{ backgroundImage: "url(" + image + ")" }} /></div>)}
+                  {[["Homepage hero", data.site?.settings?.heroImage], ["Story", data.site?.settings?.storyImage], ["Gathering", data.site?.settings?.gatheringImage], ["Current Attractions hero", data.site?.settings?.attractionsHeroImage], ["New Attractions hero selection", attractionsHeroPreview]].map(([label, image]) => image && <div key={label}><span>{label}</span><div style={{ backgroundImage: "url(" + image + ")" }} /></div>)}
                 </div>
                 {formError && <p className={styles.error} role="alert">{formError}</p>}
-                <button className={styles.primary} type="submit" disabled={busy}>{busy ? "Saving…" : "Save hotel settings"}</button>
+                <button className={styles.primary} type="submit" disabled={busy}>{busy ? "Saving…" : siteForm.attractionsHeroFile ? "Replace Attractions hero image" : "Save hotel settings"}</button>
               </form>
               <div className={styles.panel}>
                 <h2>Homepage experiences &amp; gallery</h2>

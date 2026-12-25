@@ -2,8 +2,8 @@ import SkybarReservationForm from "./reservation-form";
 import { getSkybarCatalog } from "@/services/skybar-service";
 
 export const metadata = {
-  title: "Skybar Reservations | StayEase",
-  description: "Reserve a table or private area at the StayEase rooftop skybar.",
+  title: "Skybar Reservations",
+  description: "Reserve a table or private area at the rooftop skybar.",
 };
 
 export const dynamic = "force-dynamic";

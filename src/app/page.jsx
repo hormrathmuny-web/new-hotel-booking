@@ -4,12 +4,6 @@ import { getSiteContent } from "@/services/site-service";
 import PublicHeader from "@/components/layout/public-header";
 import PublicFooter from "@/components/layout/public-footer";
 
-export const metadata = {
-  title: "StayEasy | A place to feel at home",
-  description:
-    "Find your stay, reserve a table, plan a celebration, or discover what is nearby at StayEasy.",
-};
-
 export const dynamic = "force-dynamic";
 
 const nearbyInterests = [
@@ -41,7 +35,7 @@ export default async function HomePage() {
 
   return (
     <main className={styles.site}>
-      <PublicHeader />
+      <PublicHeader hotelName={settings?.hotelName?.trim() || "StayEasy"} />
       <section className={styles.hero} aria-labelledby="hero-title">
         <div
           className={styles.heroImage}
@@ -84,7 +78,7 @@ export default async function HomePage() {
           style={settings?.storyImage ? { backgroundImage: `url("${settings.storyImage}")` } : undefined}
         />
         <div className={styles.storyContent}>
-          <p className={styles.sectionKicker}>The StayEasy feeling</p>
+          <p className={styles.sectionKicker}>The {settings?.hotelName?.trim() || "StayEasy"} feeling</p>
           <h2>A good stay<br />makes room<br />for <em>more.</em></h2>
           <p>
             We believe a hotel should feel like a lovely place to return to, and an easy place to begin. A restful room, a welcoming table, and thoughtful spaces to spend time together all belong under one roof.
@@ -187,7 +181,7 @@ export default async function HomePage() {
       <section className={styles.gallery} id="gallery">
         <div className={styles.galleryHeading}>
           <div>
-            <p className={styles.sectionKicker}>A glimpse of StayEasy</p>
+            <p className={styles.sectionKicker}>A glimpse of {settings?.hotelName?.trim() || "StayEasy"}</p>
             <h2>Little details.<br /><em>Lovely moments.</em></h2>
           </div>
           <p>Take a look around the spaces made for slowing down, sharing a meal, and celebrating together.</p>
@@ -214,7 +208,7 @@ export default async function HomePage() {
           <span className={styles.mapRoadTwo} />
           <span className={styles.mapRoadThree} />
           <span className={styles.mapMarker}>S</span>
-          <span className={styles.mapLabel}>STAYEASY</span>
+          <span className={styles.mapLabel}>{(settings?.hotelName?.trim() || "StayEasy").toUpperCase()}</span>
         </div>
         <div className={styles.locationContent}>
           <p className={styles.sectionKicker}>Find your way here</p>
@@ -233,34 +227,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className={styles.contact} id="contact">
-        <div className={styles.contactIntro}>
-          <p className={styles.sectionKicker}>We’re happy to help</p>
-          <h2>Questions?<br /><em>Just ask.</em></h2>
-          <p>For help with a stay, dining, or an event, get in touch with our team or start planning online.</p>
-          <Link className={styles.primaryButton} href={settings?.email ? `mailto:${settings.email}` : settings?.phone ? `tel:${settings.phone.replace(/[^\d+]/g, "")}` : "/#location"}>{settings?.email ? "Email the hotel" : settings?.phone ? "Call the hotel" : "Find us"} <Arrow /></Link>
-          <p className={styles.contactDetails}>{settings?.phone && <a href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`}>{settings.phone}</a>}{settings?.phone && settings?.email && " · "}{settings?.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}{!settings?.phone && !settings?.email && "Phone and email details will appear here once they are added."}</p>
-        </div>
-        <div className={styles.faqList}>
-          <p className={styles.sectionKicker}>A few helpful answers</p>
-          <details>
-            <summary>What can I arrange at StayEasy?</summary>
-            <p>Book a room, reserve a restaurant table, ask about a hall for your occasion, or visit the skybar.</p>
-          </details>
-          <details>
-            <summary>How do I book a room?</summary>
-            <p>Choose a room, add your dates and guest details, then continue through the booking steps.</p>
-          </details>
-          <details>
-            <summary>Can I plan a celebration or gathering?</summary>
-            <p>Yes. Explore the halls and restaurant options, then contact the hotel to discuss the details of your occasion.</p>
-          </details>
-          <details>
-            <summary>Where can I find nearby attractions?</summary>
-            <p>Visit the nearby places section or ask the hotel team for recommendations once you share your travel dates.</p>
-          </details>
-        </div>
-      </section>
+  
 
       <section className={styles.lastCall}>
         <p className={styles.sectionKicker}>Your next chapter starts here</p>
@@ -269,7 +236,7 @@ export default async function HomePage() {
         <span className={styles.lastCallOrnament} aria-hidden="true">✳</span>
       </section>
 
-      <PublicFooter />
+      <PublicFooter settings={settings} />
     </main>
   );
 }

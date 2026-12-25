@@ -3,8 +3,8 @@ import { getRooms } from "../../services/room-service";
 import styles from "./booking.module.css";
 
 export const metadata = {
-  title: "Choose a room | StayEasy",
-  description: "Choose a room to start planning your StayEasy visit.",
+  title: "Choose a room",
+  description: "Choose a room to start planning your visit.",
 };
 
 export default async function BookingStartPage() {

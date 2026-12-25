@@ -2,8 +2,8 @@ import ReservationForm from "./reservation-form";
 import { getRestaurantCatalog } from "@/services/restaurant-service";
 
 export const metadata = {
-  title: "Restaurant reservations | StayEasy",
-  description: "Reserve a table for a meal, celebration, or gathering at StayEasy.",
+  title: "Restaurant reservations",
+  description: "Reserve a table for a meal, celebration, or gathering.",
 };
 
 export const dynamic = "force-dynamic";

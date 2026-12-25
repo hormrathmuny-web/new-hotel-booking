@@ -21,7 +21,7 @@ export default function MyAccountPage() {
   const [user, setUser] = useState(null);
   const [bookings, setBookings] = useState([]);
   const [checking, setChecking] = useState(true);
-  const [mode, setMode] = useState("login");
+  const [mode, setMode] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("mode") === "register" ? "register" : "login");
   const [authForm, setAuthForm] = useState({ name: "", email: "", password: "", passwordConfirmation: "" });
   const [profileForm, setProfileForm] = useState({ name: "", email: "", currentPassword: "", password: "", passwordConfirmation: "" });
   const [message, setMessage] = useState("");
@@ -30,7 +30,6 @@ export default function MyAccountPage() {
 
   useEffect(() => {
     let active = true;
-
     async function restoreSession() {
       if (!getToken()) {
         if (active) setChecking(false);
@@ -69,6 +68,7 @@ export default function MyAccountPage() {
           });
       setToken(result.token);
       setUser(result.user);
+      window.dispatchEvent(new Event("stayeasy:auth-change"));
       setProfileForm((current) => ({ ...current, name: result.user.name, email: result.user.email }));
       const stays = await getMyBookings().catch(() => []);
       setBookings(stays);
@@ -94,6 +94,7 @@ export default function MyAccountPage() {
         password_confirmation: profileForm.passwordConfirmation || undefined,
       });
       setUser(updated);
+      window.dispatchEvent(new Event("stayeasy:auth-change"));
       setProfileForm({ ...profileForm, currentPassword: "", password: "", passwordConfirmation: "" });
       setNotice("Your profile has been updated.");
     } catch (error) {
@@ -107,6 +108,7 @@ export default function MyAccountPage() {
     await logout().catch(() => null);
     clearToken();
     setUser(null);
+    window.dispatchEvent(new Event("stayeasy:auth-change"));
     setBookings([]);
     setMessage("");
     setNotice("");
@@ -165,7 +167,7 @@ export default function MyAccountPage() {
             </div>
           </section>
 
-          <section className={styles.bookingsSection}>
+          <section className={styles.bookingsSection} id="bookings">
             <div className={styles.sectionHeading}><h2>Your stays</h2><span>{bookings.length} {bookings.length === 1 ? "booking" : "bookings"}</span></div>
             {bookings.length === 0 ? (
               <div className={styles.empty}><h3>No stays yet.</h3><p>When you book a room with this email address, it will appear here.</p><Link className={styles.primary} href="/rooms">Find a room</Link></div>
@@ -187,7 +189,7 @@ export default function MyAccountPage() {
             )}
           </section>
 
-          <section className={styles.profileSection}>
+          <section className={styles.profileSection} id="profile">
             <div className={styles.sectionHeading}><h2>Profile details</h2><span>Keep your contact information current</span></div>
             <form className={styles.card} onSubmit={handleProfile}>
               <div className={styles.fieldRow}>

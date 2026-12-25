@@ -7,7 +7,7 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const room = await getRoomById(id).catch(() => null);
   return {
-    title: room ? room.name + " | StayEasy" : "Room not found | StayEasy",
+    title: room ? room.name : "Room not found",
   };
 }
 

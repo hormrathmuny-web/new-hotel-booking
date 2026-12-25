@@ -86,7 +86,7 @@ export default function SkybarReservationForm({ catalog, loadError }) {
 
     <section className={styles.hero}>
       <div className={styles.heroPhoto} /><div className={styles.heroShade} />
-      <div className={styles.heroCopy}><p className={styles.eyebrow}>HIGH ABOVE THE EVERYDAY</p><h1>Meet me<br />at <em>the rooftop.</em></h1><p>Golden-hour cocktails, city lights and a table with a view. Make an evening of it at the StayEase Skybar.</p><a className={styles.heroLink} href="#reservation">Reserve a Table <span>↓</span></a></div>
+      <div className={styles.heroCopy}><p className={styles.eyebrow}>HIGH ABOVE THE EVERYDAY</p><h1>Meet me<br />at <em>the rooftop.</em></h1><p>Golden-hour cocktails, city lights and a table with a view. Make an evening of it at the rooftop skybar.</p><a className={styles.heroLink} href="#reservation">Reserve a Table <span>↓</span></a></div>
       <div className={styles.hours}><span>ROOFTOP HOURS</span><strong>{openingTime} — {closingTime}</strong><small>Daily · weather permitting</small></div>
     </section>
     {confirmation ? <section className={styles.confirmation}>

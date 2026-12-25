@@ -1,8 +1,8 @@
 import PublicSiteShell from "@/components/layout/public-site-shell";
 
 export const metadata = {
-  title: "Restaurant | StayEasy",
-  description: "Explore dining at StayEasy and request a restaurant reservation.",
+  title: "Restaurant",
+  description: "Explore dining and request a restaurant reservation.",
 };
 
 export default function RestaurantLayout({ children }) {

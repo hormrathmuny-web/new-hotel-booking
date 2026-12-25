@@ -14,7 +14,7 @@ function todayLocal() {
   return date.toISOString().slice(0, 10);
 }
 
-export default function AttractionsPageContent({ attractions, activities, hotelMapQuery, loadError }) {
+export default function AttractionsPageContent({ attractions, activities, hotelMapQuery, heroImage, loadError }) {
   const [attractionName, setAttractionName] = useState(attractions[0]?.name || "");
   const [activity, setActivity] = useState(activities[0] || "");
   const [date, setDate] = useState("");
@@ -85,7 +85,7 @@ export default function AttractionsPageContent({ attractions, activities, hotelM
   return <main className={styles.page}>
 
     <section className={styles.hero}>
-      <div className={styles.heroImage} /><div className={styles.heroShade} />
+      <div className={styles.heroImage} style={heroImage ? { backgroundImage: `url("${heroImage}")` } : undefined} /><div className={styles.heroShade} />
       <div className={styles.heroCopy}><p className={styles.eyebrow}>GO A LITTLE FURTHER</p><h1>Out here,<br />there’s <em>more to see.</em></h1><p>Find a new favorite around the corner. From local culture to a quiet walk, let the concierge help you make a day of it.</p><a className={styles.heroLink} href="#discover">Explore Nearby <span>↓</span></a></div>
     </section>
     <section className={styles.intro} id="discover"><p className={styles.eyebrow}>AROUND THE HOTEL</p><h2>Local places.<br /><em>Lasting memories.</em></h2><p>Explore our hand-picked guide to the area. Ask our team for current directions, opening details and transport advice before you head out.</p></section>

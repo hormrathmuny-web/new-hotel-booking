@@ -9,6 +9,18 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.env*
+
+# Backend
+backend/vendor/
+backend/.env
+
+# General
+.DS_Store
+Thumbs.db
 
 # testing
 /coverage
