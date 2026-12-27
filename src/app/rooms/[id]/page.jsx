@@ -1,35 +1,28 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getRoomById, roomCatalog } from "../../../services/room-service";
+import { getRoomById } from "../../../services/room-service";
 import styles from "./room.module.css";
-
-export function generateStaticParams() {
-  return roomCatalog.map((room) => ({ id: String(room.id) }));
-}
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const room = getRoomById(id);
+  const room = await getRoomById(id).catch(() => null);
   return {
-    title: room ? room.name + " | StayEasy" : "Room not found | StayEasy",
+    title: room ? room.name : "Room not found",
   };
 }
 
 export default async function RoomDetailsPage({ params }) {
   const { id } = await params;
-  const room = getRoomById(id);
+  const room = await getRoomById(id).catch(() => null);
   if (!room) notFound();
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/">stay<span>easy</span></Link>
-        <Link className={styles.headerLink} href="/rooms">← All rooms</Link>
-      </header>
+
 
       <section className={styles.roomIntro}>
         <div>
-          <p className={styles.kicker}>{room.type} room · {room.size}</p>
+          <p className={styles.kicker}>{room.type} room{room.size ? " · " + room.size : ""}</p>
           <h1>{room.name}</h1>
           <p>{room.description}</p>
         </div>
@@ -37,11 +30,7 @@ export default async function RoomDetailsPage({ params }) {
           <span>From</span>
           <strong>{"$"}{room.price}</strong>
           <small>per night</small>
-<<<<<<< Updated upstream
-          <Link href={"/booking/" + room.id}>Choose this room <span aria-hidden="true">→</span></Link>
-=======
           <Link href={"/booking/" + encodeURIComponent(room.id)}>Book this room <span aria-hidden="true">→</span></Link>
->>>>>>> Stashed changes
         </div>
       </section>
 
@@ -69,7 +58,7 @@ export default async function RoomDetailsPage({ params }) {
           <h2>Room to rest<br />and recharge.</h2>
           <p>{room.description} Designed for an easy, comfortable stay, with useful details close at hand.</p>
           <div className={styles.roomFacts}>
-            <span><strong>{room.size}</strong>Room size</span>
+            {room.size && <span><strong>{room.size}</strong>Room size</span>}
             <span><strong>{room.maxAdults}</strong>Adults max</span>
             <span><strong>{room.maxChildren}</strong>Children max</span>
           </div>
@@ -83,14 +72,7 @@ export default async function RoomDetailsPage({ params }) {
         </div>
       </section>
 
-      <section className={styles.bookingNote}>
-        <div>
-          <p className={styles.kicker}>Make it yours</p>
-          <h2>Ready to settle in?</h2>
-          <p>Choose your dates and guests to continue with this room.</p>
-        </div>
-        <Link href={"/booking/" + room.id}>Check dates & book <span aria-hidden="true">→</span></Link>
-      </section>
+
     </main>
   );
 }

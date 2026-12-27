@@ -10,6 +10,16 @@ body {
   background: #f8fafc;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 105px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
 .navbar {
   display: flex;
   justify-content: space-between;

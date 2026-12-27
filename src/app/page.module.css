@@ -162,7 +162,8 @@
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; padding: 15px 12.5% 115px; }
 .contactIntro h2 { font-size: clamp(48px, 5.6vw, 70px); }
 .contactIntro > p:not(.sectionKicker):not(.contactDetails) { max-width: 335px; margin: 17px 0 22px; color: var(--muted); font-size: 11px; line-height: 1.8; }
-.contactDetails { margin-top: 14px; color: #8c968f; font-size: 9px; }
+.contactDetails { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; margin-top: 14px; color: #65736a; font-size: 11px; }
+.contactDetails a { min-height:44px; display:inline-flex; align-items:center; color:#405c4c; text-underline-offset:3px; }
 .faqList { padding-top: 9px; }
 .faqList .sectionKicker { margin-bottom: 14px; }
 .faqList details { border-bottom: 1px solid #d9ddd5; }
