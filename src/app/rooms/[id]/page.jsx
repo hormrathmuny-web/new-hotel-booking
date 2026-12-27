@@ -30,7 +30,7 @@ export default async function RoomDetailsPage({ params }) {
           <span>From</span>
           <strong>{"$"}{room.price}</strong>
           <small>per night</small>
-          <Link href={"/booking/" + room.id}>Book this room <span aria-hidden="true">→</span></Link>
+          <Link href={"/booking/" + encodeURIComponent(room.id)}>Book this room <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 

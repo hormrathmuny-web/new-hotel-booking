@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import styles from "./halls.module.css";
 import { cancelHallRequest, createHallRequest } from "@/services/hall-service";
 import { firstErrorMessage } from "@/lib/api";
 import GuestContactFields from "@/components/booking/guest-contact-fields";
+import { CustomerAccess } from "@/components/auth/customer-auth";
 import { getGuestContactErrors, validateGuestContact } from "@/lib/guest-contact";
 
 const currency = (value) => "$" + Number(value || 0).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -16,6 +18,7 @@ const today = () => {
 };
 
 export default function HallBookingForm({ catalog, loadError }) {
+  const router = useRouter();
   const { venues, equipment: equipmentOptions, catering: cateringOptions, packages, eventTypes, seating: seatingOptions, depositPercent } = catalog;
   const [venueId, setVenueId] = useState(venues[0]?.id ?? "");
   const [eventType, setEventType] = useState(eventTypes[0] ?? "");
@@ -78,7 +81,11 @@ export default function HallBookingForm({ catalog, loadError }) {
         packageId: Number(packageId),
         notes,
       });
-      setRequest(saved);
+      if (requestType === "booking") {
+        router.push(`/payments?service=hall&reference=${encodeURIComponent(saved.reference)}`);
+      } else {
+        setRequest(saved);
+      }
     } catch (requestError) {
       setContactErrors(getGuestContactErrors(requestError));
       setError(firstErrorMessage(requestError, "Your event request could not be saved. Please try again."));
@@ -122,6 +129,7 @@ export default function HallBookingForm({ catalog, loadError }) {
   );
 
   return (
+    <CustomerAccess service="hall booking">
     <main className={styles.page}>
 
       <section className={styles.hero}>
@@ -163,5 +171,6 @@ export default function HallBookingForm({ catalog, loadError }) {
       </section>
 
     </main>
+    </CustomerAccess>
   );
 }

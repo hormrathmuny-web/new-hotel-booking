@@ -1,0 +1,85 @@
+.page {
+  --ink: #26332e;
+  --muted: #758079;
+  --paper: #f7f6f1;
+  --green: #405c4c;
+  min-height: 100vh;
+  padding: 0 7.2% 100px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page a { color: inherit; text-decoration: none; }
+.header { display: flex; height: 82px; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e5de; }
+.brand { font-family: Georgia, 'Times New Roman', serif; font-size: 23px; font-weight: 600; letter-spacing: -.06em; }
+.brand span { color: #78877d; font-weight: 400; }
+.headerLink { color: var(--green) !important; font-size: 10px; }
+.intro { max-width: 760px; margin: 76px auto 40px; text-align: center; }
+.kicker { margin: 0 0 13px; color: #7d9383; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.intro h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(48px, 6.2vw, 78px); font-weight: 400; line-height: .98; letter-spacing: -.055em; }
+.intro h1 em { color: #839381; font-weight: 400; }
+.intro > p:last-child { margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+.searchPanel { display: grid; grid-template-columns: 1fr 1fr .85fr .85fr auto; align-items: end; gap: 13px; max-width: 1050px; margin: 0 auto; padding: 19px; background: white; box-shadow: 0 9px 35px #354a3b0c; }
+.searchPanel label { display: grid; gap: 8px; color: #526057; font-size: 9px; font-weight: 700; }
+.searchPanel input, .searchPanel select { width: 100%; min-height: 43px; padding: 9px; border: 1px solid #dce1da; border-radius: 0; outline: none; color: var(--ink); background: #fff; font: inherit; font-size: 11px; }
+.searchPanel input:focus, .searchPanel select:focus { border-color: #728a77; box-shadow: 0 0 0 2px #728a771f; }
+.searchButton, .bookButton { display: flex; min-height: 43px; align-items: center; justify-content: space-between; gap: 20px; padding: 0 16px; border: 0; color: white; background: var(--green); font-size: 10px; font-weight: 600; cursor: pointer; transition: background .2s; }
+.searchButton:hover, .bookButton:hover { background: #31493b; }
+.searchError { max-width: 1050px; margin: 10px auto 0; color: #ac483f; font-size: 10px; }
+.rateNote { max-width: 1050px; margin: 14px auto 0; color: #8b948d; font-size: 9px; line-height: 1.6; }
+
+.results { max-width: 1150px; margin: 75px auto 0; }
+.resultsHeading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 22px; }
+.resultsHeading .kicker { margin-bottom: 8px; }
+.resultsHeading h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 34px; font-weight: 400; letter-spacing: -.035em; }
+.resultsHeading > span { padding-bottom: 4px; color: var(--muted); font-size: 10px; }
+.typeFilters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 18px; }
+.typeFilters button { min-height: 33px; padding: 0 14px; border: 1px solid #d8ddd5; border-radius: 99px; color: #66736a; background: transparent; font-size: 9px; white-space: nowrap; cursor: pointer; }
+.typeFilters button:hover, .typeFilters .activeFilter { border-color: var(--green); color: white; background: var(--green); }
+.roomGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+.roomCard { overflow: hidden; background: white; box-shadow: 0 7px 26px #354a3b0a; }
+.roomImage { position: relative; display: block; height: 230px; background-color: #dfe3dc; background-position: center; background-size: cover; }
+.roomImage::after { position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #1c2c2277); content: ""; }
+.roomType { position: absolute; z-index: 1; top: 13px; left: 13px; padding: 7px 10px; color: var(--ink); background: #f7f6f1eF; font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.roomBody { padding: 18px; }
+.roomTitleLine { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.roomTitleLine h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 400; }
+.roomSize { color: #849087; font-size: 9px; white-space: nowrap; }
+.description { min-height: 35px; margin: 10px 0 9px; color: #758079; font-size: 10px; line-height: 1.65; }
+.capacity { margin: 0 0 12px; color: #59675e; font-size: 9px; }
+.availability { margin: -3px 0 12px; color: #59775e; font-size: 9px; }
+.amenities { display: flex; flex-wrap: wrap; gap: 5px; min-height: 27px; }
+.amenities span { padding: 6px 8px; color: #637168; background: #f1f3ed; font-size: 8px; }
+.roomFooter { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e6e9e2; }
+.price { display: grid; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; }
+.price > span { color: #758079; font-family: Arial, Helvetica, sans-serif; font-size: 9px; }
+.price small { margin-top: 5px; color: #758079; font-family: Arial, Helvetica, sans-serif; font-size: 8px; }
+.detailsButton { display: inline-flex; align-items: center; gap: 8px; color: var(--green) !important; font-size: 9px; }
+.bookButton { width: 100%; min-height: 42px; margin-top: 14px; }
+.emptyState { padding: 55px 25px; text-align: center; background: white; }
+.emptyState h3 { margin: 0 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 400; }
+.emptyState p { margin: 0 0 18px; color: var(--muted); font-size: 10px; }
+.emptyState button { padding: 11px 14px; border: 0; color: white; background: var(--green); font-size: 10px; cursor: pointer; }
+
+@media (max-width: 1000px) {
+  .page { padding-right: 5%; padding-left: 5%; }
+  .roomGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .searchPanel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .searchButton { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 0 5% 70px; }
+  .header { height: 70px; }
+  .intro { margin: 55px auto 28px; }
+  .intro h1 { font-size: clamp(43px, 12vw, 60px); }
+  .searchPanel { grid-template-columns: 1fr 1fr; gap: 11px; padding: 14px; }
+  .searchPanel label:nth-child(3), .searchPanel label:nth-child(4) { grid-column: span 1; }
+  .results { margin-top: 52px; }
+  .resultsHeading h2 { font-size: 29px; }
+  .roomGrid { grid-template-columns: 1fr; gap: 15px; }
+  .roomImage { height: 235px; }
+  .roomBody { padding: 17px; }
+}

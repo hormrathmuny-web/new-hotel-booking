@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
 import {
   createAdminAttraction,
   createAdminRoomType,
@@ -13,6 +14,8 @@ import {
   getAdminConciergeInquiries,
   getAdminCustomers,
   getAdminHallRequests,
+  getAdminPayments,
+  getAdminPaymentConfiguration,
   getAdminRestaurantReservations,
   getAdminRoomTypes,
   getAdminSkybarReservations,
@@ -26,15 +29,16 @@ import {
   updateAdminSiteSettings,
   updateAdminSkybarReservation,
 } from "@/services/admin-service";
-import { getAdminCurrentUser, loginAdmin, logoutAdmin } from "@/services/admin-auth-service";
+import { getAdminCurrentUser, logoutAdmin } from "@/services/admin-auth-service";
+import { getManagementSession, logoutManagement } from "@/services/management-auth-service";
 import { getSiteContent } from "@/services/site-service";
 import { clearAdminToken, getAdminToken, setAdminToken } from "@/lib/auth";
 import { firstErrorMessage } from "@/lib/api";
 import styles from "./admin.module.css";
 
 const money = (value) => "$" + Number(value || 0).toLocaleString("en-US");
-const REQUEST_STATUSES = ["requested", "confirmed", "cancelled", "completed"];
-const BOOKING_STATUSES = ["pending", "confirmed", "cancelled", "completed"];
+const REQUEST_STATUSES = ["pending", "approved", "declined", "cancelled", "completed"];
+const BOOKING_STATUSES = ["pending", "approved", "declined", "cancelled", "completed"];
 const emptyRoom = {
   id: null, name: "", price: "", star: 4, size: "", description: "", maxAdults: 2,
   maxChildren: 0, inventory: 1, floor: "", accessories: "", thumbnailFile: null,
@@ -46,19 +50,21 @@ const emptyAttraction = {
 };
 
 export default function AdminPage() {
+  const router = useRouter();
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
-  const [authForm, setAuthForm] = useState({ email: "", password: "" });
-  const [authError, setAuthError] = useState("");
   const [busy, setBusy] = useState(false);
   const [tab, setTab] = useState("overview");
   const [customerSearch, setCustomerSearch] = useState("");
   const [activitySearch, setActivitySearch] = useState("");
   const [activityType, setActivityType] = useState("");
   const [activityDate, setActivityDate] = useState("");
+  const [paymentSearch, setPaymentSearch] = useState("");
+  const [paymentStatus, setPaymentStatus] = useState("");
+  const [paymentService, setPaymentService] = useState("");
   const [data, setData] = useState({
     rooms: [], attractions: [], bookings: [], hall: [], restaurant: [],
-    skybar: [], concierge: [], customers: [], activities: [], site: null,
+    skybar: [], concierge: [], customers: [], activities: [], payments: [], paymentConfiguration: null, site: null,
   });
   const [loadingData, setLoadingData] = useState(false);
   const [dataError, setDataError] = useState("");
@@ -73,57 +79,11 @@ export default function AdminPage() {
   });
   const [attractionsHeroPreview, setAttractionsHeroPreview] = useState("");
 
-  useEffect(() => () => {
-    if (attractionsHeroPreview) URL.revokeObjectURL(attractionsHeroPreview);
-  }, [attractionsHeroPreview]);
-
-  useEffect(() => {
-    let active = true;
-
-    async function restoreSession() {
-      if (!getAdminToken()) {
-        if (active) setChecking(false);
-        return;
-      }
-      try {
-        const account = await getAdminCurrentUser();
-        if (!active) return;
-        if (!account.isAdmin) {
-          clearAdminToken();
-          setUser(null);
-          setAuthError("This account does not have admin access.");
-          return;
-        }
-        setUser(account);
-        await loadAll();
-      } catch {
-        clearAdminToken();
-      } finally {
-        if (active) setChecking(false);
-      }
-    }
-
-    restoreSession();
-    return () => { active = false; };
-  }, []);
-
-  useEffect(() => {
-    if (!user) return undefined;
-    let active = true;
-    const refreshActivities = () => getAdminActivityLogs()
-      .then((result) => {
-        if (active) setData((current) => ({ ...current, activities: result.data || [] }));
-      })
-      .catch(() => {});
-    const timer = window.setInterval(refreshActivities, 30000);
-    return () => { active = false; window.clearInterval(timer); };
-  }, [user]);
-
-  async function loadAll() {
+  const loadAll = useCallback(async () => {
     setLoadingData(true);
     setDataError("");
     try {
-      const [rooms, attractions, bookings, hall, restaurant, skybar, concierge, site] = await Promise.all([
+      const [rooms, attractions, bookings, hall, restaurant, skybar, concierge, site, payments, paymentConfiguration] = await Promise.all([
         getAdminRoomTypes(),
         getAdminAttractions(),
         getAdminBookings(),
@@ -132,10 +92,12 @@ export default function AdminPage() {
         getAdminSkybarReservations(),
         getAdminConciergeInquiries(),
         getSiteContent().catch(() => null),
+        getAdminPayments(),
+        getAdminPaymentConfiguration(),
       ]);
       const [customersResult, activitiesResult] = await Promise.all([getAdminCustomers(), getAdminActivityLogs()]);
       setData({ rooms, attractions, bookings, hall, restaurant, skybar, concierge,
-        customers: customersResult.data || [], activities: activitiesResult.data || [], site });
+        customers: customersResult.data || [], activities: activitiesResult.data || [], payments: payments || [], paymentConfiguration, site });
       if (site?.settings) {
         setSiteForm((current) => ({
           ...current,
@@ -149,41 +111,92 @@ export default function AdminPage() {
       if (error.status === 401 || error.status === 403) {
         clearAdminToken();
         setUser(null);
-        setAuthError("Your session has expired. Please sign in again.");
+        router.replace("/management/login");
       } else {
         setDataError(firstErrorMessage(error, "Admin data could not be loaded."));
       }
     } finally {
       setLoadingData(false);
     }
-  }
+  }, [router]);
 
-  async function handleLogin(event) {
-    event.preventDefault();
-    setAuthError("");
-    setBusy(true);
-    try {
-      const result = await loginAdmin(authForm);
-      if (!result.user.isAdmin) {
-        clearAdminToken();
-        setAuthError("This account does not have admin access.");
+  useEffect(() => () => {
+    if (attractionsHeroPreview) URL.revokeObjectURL(attractionsHeroPreview);
+  }, [attractionsHeroPreview]);
+
+  useEffect(() => {
+    function redirectAfterHistoryRestore() {
+      if (!getAdminToken()) router.replace("/management/login");
+    }
+
+    window.addEventListener("pageshow", redirectAfterHistoryRestore);
+    return () => window.removeEventListener("pageshow", redirectAfterHistoryRestore);
+  }, [router]);
+
+  useEffect(() => {
+    let active = true;
+
+    async function restoreSession() {
+      if (!getAdminToken()) {
+        try {
+          const session = await getManagementSession();
+          if (!active) return;
+          if (session.user.role === "property_owner") {
+            router.replace("/property-owner/dashboard");
+          } else if (session.user.role === "admin" && session.token) {
+            setAdminToken(session.token);
+            setUser(session.user);
+            await loadAll();
+          } else {
+            router.replace("/management/login");
+          }
+        } catch {
+          if (active) router.replace("/management/login");
+        }
+        if (active) setChecking(false);
         return;
       }
-      setAdminToken(result.token);
-      setUser(result.user);
-      await loadAll();
-    } catch (error) {
-      setAuthError(firstErrorMessage(error, "Sign in failed. Check your email and password."));
-    } finally {
-      setBusy(false);
+      try {
+        const account = await getAdminCurrentUser();
+        if (!active) return;
+        if (!account.isAdmin) {
+          clearAdminToken();
+          setUser(null);
+          router.replace("/management/login");
+          return;
+        }
+        setUser(account);
+        await loadAll();
+      } catch {
+        clearAdminToken();
+        if (active) router.replace("/management/login");
+      } finally {
+        if (active) setChecking(false);
+      }
     }
-  }
+
+    restoreSession();
+    return () => { active = false; };
+  }, [loadAll, router]);
+
+  useEffect(() => {
+    if (!user) return undefined;
+    let active = true;
+    const refreshActivities = () => getAdminActivityLogs()
+      .then((result) => {
+        if (active) setData((current) => ({ ...current, activities: result.data || [] }));
+      })
+      .catch(() => {});
+    const timer = window.setInterval(refreshActivities, 30000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [user]);
 
   async function handleLogout() {
+    await logoutManagement().catch(() => null);
     await logoutAdmin().catch(() => null);
     clearAdminToken();
     setUser(null);
-    setData({ rooms: [], attractions: [], bookings: [], hall: [], restaurant: [], skybar: [], concierge: [], customers: [], activities: [], site: null });
+    setData({ rooms: [], attractions: [], bookings: [], hall: [], restaurant: [], skybar: [], concierge: [], customers: [], activities: [], payments: [], paymentConfiguration: null, site: null });
   }
 
   function flash(message) {
@@ -368,21 +381,7 @@ export default function AdminPage() {
   if (!user?.isAdmin) {
     return (
       <main className={styles.page}>
-        <header className={styles.gateHeader}><Link className={styles.brand} href="/">stay<span>easy</span></Link><Link className={styles.backLink} href="/">Back to hotel</Link></header>
-        <section className={styles.gate}>
-          <div>
-            <p className={styles.kicker}>Hotel staff</p>
-            <h1>Admin <em>sign in.</em></h1>
-            <p>Manage rooms, bookings, events, restaurant and skybar requests, nearby places, and hotel details from one place.</p>
-          </div>
-          <form className={styles.gateForm} onSubmit={handleLogin}>
-            <label>Email address<input required type="email" autoComplete="email" value={authForm.email} onChange={(event) => setAuthForm({ ...authForm, email: event.target.value })} /></label>
-            <label>Password<input required type="password" autoComplete="current-password" value={authForm.password} onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })} /></label>
-            {authError && <p className={styles.error} role="alert">{authError}</p>}
-            <button type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-            <p className={styles.footnote}>Use the administrator account created during database seeding.</p>
-          </form>
-        </section>
+        <p className={styles.loading}>Opening the management sign in… <Link href="/management/login">Continue</Link></p>
       </main>
     );
   }
@@ -409,6 +408,7 @@ export default function AdminPage() {
         <div className={styles.topbarRight}>
           <span>{user.name} · {user.email}</span>
           <Link href="/">View website</Link>
+          <Link href="/admin/property-owners">Property owners</Link>
           <button type="button" onClick={handleLogout}>Sign out</button>
         </div>
       </header>
@@ -630,7 +630,7 @@ export default function AdminPage() {
           )}
 
           {tab === "payments" && (
-            <div><div className={styles.pageHeading}><div><p className={styles.kicker}>Transactions</p><h1>Payment records.</h1></div></div><div className={styles.panel}><h2>No payment source is connected</h2><p className={styles.muted}>This project currently has no payment table or payment-provider verification flow. Reservation estimates and booking totals are not verified payments, so there are no payment records to show or mark as successful.</p></div></div>
+            <div><div className={styles.pageHeading}><div><p className={styles.kicker}>Transactions</p><h1>Payment records.</h1></div></div><div className={styles.panel}><h2>{!data.paymentConfiguration?.enabled ? "Temporary booking-only mode is active" : data.paymentConfiguration.usdReady ? "Bakong checkout is configured" : "Bakong checkout needs merchant configuration"}</h2><p className={styles.muted}>USD: {data.paymentConfiguration?.usdReady ? "ready" : "not configured"} · KHR: {data.paymentConfiguration?.khrReady ? "ready" : "not configured"}</p>{!data.paymentConfiguration?.enabled && <p className={styles.muted}>Bookings continue without payment. No payment is recorded as paid. Set BAKONG_PAYMENTS_ENABLED=true after merchant credentials are configured.</p>}{data.paymentConfiguration?.enabled && !data.paymentConfiguration?.usdReady && <p className={styles.muted}>Set these backend environment values to enable payment: {(data.paymentConfiguration?.missing || []).join(", ") || "Bakong merchant configuration"}. The API token is never shown here.</p>}{data.paymentConfiguration?.usdReady && !data.paymentConfiguration?.khrReady && <p className={styles.muted}>Set BAKONG_USD_TO_KHR_RATE to the current rate supplied by the acquiring bank to enable KHR payments.</p>}<div className={styles.filters}><input aria-label="Search payments" placeholder="Booking or transaction reference" value={paymentSearch} onChange={(event) => setPaymentSearch(event.target.value)} /><select aria-label="Filter payments by service" value={paymentService} onChange={(event) => setPaymentService(event.target.value)}><option value="">All services</option>{["rooms", "hall", "restaurant", "skybar"].map((service) => <option key={service} value={service}>{service}</option>)}</select><select aria-label="Filter payments by status" value={paymentStatus} onChange={(event) => setPaymentStatus(event.target.value)}><option value="">All payment statuses</option>{["pending", "processing", "paid", "failed", "expired", "verification_required", "refunded"].map((status) => <option key={status}>{status}</option>)}</select></div><div className={styles.tableWrap}><table><thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Amount</th><th>Payment status</th><th>Transaction</th><th>Paid at</th></tr></thead><tbody>{data.payments.filter((item) => (!paymentService || item.service === paymentService) && (!paymentStatus || item.status === paymentStatus) && `${item.bookingReference} ${item.paymentReference} ${item.transactionReference || ""}`.toLowerCase().includes(paymentSearch.toLowerCase())).map((item) => <tr key={item.id}><td>{item.bookingReference}<small>{item.paymentReference}</small></td><td>{item.customer || "Customer"}<small>{item.email}</small></td><td>{item.service}</td><td>{item.currency} {Number(item.amount).toLocaleString()}</td><td>{item.status}<small>{item.verificationStatus}</small></td><td>{item.transactionReference || "—"}</td><td>{item.paidAt ? new Date(item.paidAt).toLocaleString() : "—"}</td></tr>)}{data.payments.length === 0 && <tr><td colSpan="7" className={styles.emptyCell}>No payment records yet.</td></tr>}</tbody></table></div><p className={styles.muted}>Payment records are created and marked paid only by the Bakong verification flow. This dashboard does not offer manual payment approval.</p></div></div>
           )}
 
           {tab === "site" && (

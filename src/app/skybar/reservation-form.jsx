@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./skybar.module.css";
 import { cancelSkybarReservation, createSkybarReservation } from "@/services/skybar-service";
 import { firstErrorMessage } from "@/lib/api";
 import GuestContactFields from "@/components/booking/guest-contact-fields";
+import { CustomerAccess } from "@/components/auth/customer-auth";
 import { getGuestContactErrors, validateGuestContact } from "@/lib/guest-contact";
 
 const money = (value) => "$" + Number(value || 0).toLocaleString("en-US");
@@ -16,6 +18,7 @@ function localToday() {
 }
 
 export default function SkybarReservationForm({ catalog, loadError }) {
+  const router = useRouter();
   const { areas, occasions, seating: seatingOptions, openingTime, closingTime } = catalog;
   const [areaId, setAreaId] = useState(areas[0]?.id ?? "");
   const [date, setDate] = useState("");
@@ -58,7 +61,7 @@ export default function SkybarReservationForm({ catalog, loadError }) {
         occasion,
         requests,
       });
-      setConfirmation(saved);
+      router.push(`/payments?service=skybar&reference=${encodeURIComponent(saved.reference)}`);
     } catch (requestError) {
       setContactErrors(getGuestContactErrors(requestError));
       setError(firstErrorMessage(requestError, "Your reservation request could not be saved. Please try again."));
@@ -82,7 +85,7 @@ export default function SkybarReservationForm({ catalog, loadError }) {
     <section className={styles.confirmation}><p className={styles.eyebrow}>SKYBAR</p><h2>We couldn’t load the skybar details.</h2><p>Please refresh the page or try again shortly.</p></section>
   </main>;
 
-  return <main className={styles.page}>
+  return <CustomerAccess service="skybar reservation"><main className={styles.page}>
 
     <section className={styles.hero}>
       <div className={styles.heroPhoto} /><div className={styles.heroShade} />
@@ -123,5 +126,5 @@ export default function SkybarReservationForm({ catalog, loadError }) {
       </section>
     </>}
 
-  </main>;
+  </main></CustomerAccess>;
 }

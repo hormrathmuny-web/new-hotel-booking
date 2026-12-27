@@ -10,7 +10,7 @@ const navigation = [
   { href: "/halls", label: "Hall" },
   { href: "/skybar", label: "Skybar" },
   { href: "/attractions", label: "Nearby Attractions" },
-  { href: "/public-footer", label: "Contact Us" },
+  { href: "/#public-footer", label: "Contact Us" },
 ];
 
 function SocialIcon({ platform }) {
