@@ -1,0 +1,30 @@
+.shell { width:min(720px,92vw); margin:70px auto; padding:38px; border:1px solid #d9ddd4; background:#f7f6f1; color:#26332e; font-family:Arial,Helvetica,sans-serif; }
+.shell h2 { margin:0 0 12px; color:#253a30; font:400 clamp(28px,4vw,40px) Georgia,'Times New Roman',serif; }
+.shell p { color:#758079; font-size:13px; line-height:1.7; }
+.layout { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:8%; width:min(1080px,92vw); margin:55px auto 90px; color:#26332e; font-family:Arial,Helvetica,sans-serif; }
+.intro h2 { margin:0 0 18px; color:#253a30; font:400 clamp(36px,5vw,54px)/1.05 Georgia,'Times New Roman',serif; letter-spacing:-.04em; }
+.intro h2 em { color:#748478; font-style:normal; }
+.intro>p:last-child { max-width:360px; color:#758079; font-size:13px; line-height:1.8; }
+.eyebrow { margin:0 0 12px; color:#718578; font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.card { display:flex; flex-direction:column; gap:17px; padding:30px; background:#efeee8; }
+.card>label { display:flex; flex-direction:column; gap:8px; color:#5a665d; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+.card input:not([type="checkbox"]) { width:100%; min-height:44px; padding:12px 13px; border:1px solid #d5d6cc; background:#fbfaf7; color:#26332e; font:inherit; font-size:13px; letter-spacing:normal; text-transform:none; }
+.card input:focus { outline:2px solid #b9c4a9; outline-offset:1px; }
+.tabs { display:flex; gap:24px; border-bottom:1px solid #d5d6cc; }
+.tabs button { padding:0 0 12px; border:0; border-bottom:2px solid transparent; background:transparent; color:#8a938b; font:inherit; font-size:11px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+.tabs .activeTab { border-bottom-color:#405c4c; color:#253a30; }
+.passwordField { position:relative; display:flex; align-items:center; }
+.passwordField input { padding-right:62px !important; }
+.passwordField button { position:absolute; right:8px; border:0; background:transparent; color:#405c4c; font:inherit; font-size:10px; cursor:pointer; }
+.strength { display:grid; gap:6px; color:#7b887f; font-size:10px; }
+.strengthTrack { height:4px; overflow:hidden; background:#d9ddd4; }
+.strengthTrack span { display:block; height:100%; background:#52765b; transition:width .2s; }
+.terms { display:flex !important; flex-direction:row !important; align-items:flex-start; gap:10px !important; color:#647067 !important; font-size:11px !important; line-height:1.6; letter-spacing:normal !important; text-transform:none !important; }
+.terms input { flex:0 0 auto; margin-top:3px; accent-color:#405c4c; }
+.forgotPassword { align-self:flex-start; color:#405c4c; font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.primary { align-self:flex-start; min-height:46px; padding:0 20px; border:0; background:#253a30; color:white; font:inherit; font-size:10px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+.primary:disabled { opacity:.6; cursor:wait; }
+.error { margin:0; color:#a3332e; font-size:11px; line-height:1.6; }
+.notice { margin:0; color:#3c6b4b !important; font-size:11px !important; }
+.footnote { margin:0; color:#8a938b; font-size:10px; line-height:1.7; }
+@media(max-width:760px) { .layout { grid-template-columns:1fr; gap:24px; margin-top:35px; } .card,.shell { padding:24px; } }

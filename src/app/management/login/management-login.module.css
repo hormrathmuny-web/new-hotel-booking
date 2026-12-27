@@ -1,0 +1,32 @@
+.page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: #f5f2e9; color: #25342d; }
+.intro { display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 9vw, 128px); background: #183b31; color: #f8f5eb; }
+.brand { margin-bottom: 64px; color: inherit; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-decoration: none; text-transform: uppercase; }
+.brand span { color: #c7d0ba; }
+.eyebrow, .kicker { color: #c7d0ba; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.intro h1 { max-width: 620px; margin: 12px 0; font: 400 clamp(42px, 6vw, 76px)/1.04 Georgia, serif; letter-spacing: -.035em; }
+.introCopy { max-width: 390px; color: #d9e0d6; font-size: 16px; line-height: 1.7; }
+.formSide { display: grid; place-items: center; padding: 36px 24px; }
+.card { width: min(100%, 460px); padding: clamp(28px, 5vw, 52px); border: 1px solid #dce1d8; background: #fffefa; box-shadow: 0 22px 70px #183b3110; }
+.kicker { margin: 0 0 10px; color: #66756c; }
+.card h2 { margin: 0 0 8px; color: #183b31; font: 400 36px Georgia, serif; }
+.subtitle { margin: 0 0 28px; color: #66756c; font-size: 14px; line-height: 1.6; }
+.card > label { display: block; margin: 0 0 8px; color: #405248; font-size: 13px; font-weight: 600; }
+.card > input, .passwordField input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #cbd4ca; border-radius: 2px; background: white; color: #25342d; font: inherit; }
+.card > input { margin-bottom: 20px; }
+.card input:focus-visible, .card button:focus-visible, .card a:focus-visible { outline: 3px solid #90a68e; outline-offset: 2px; }
+.passwordField { position: relative; margin-bottom: 18px; }
+.passwordField input { padding-right: 62px; }
+.passwordField button { position: absolute; top: 5px; right: 5px; min-width: 48px; height: 40px; border: 0; background: transparent; color: #183b31; font-size: 12px; font-weight: 700; cursor: pointer; }
+.options { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 22px; color: #526157; font-size: 13px; }
+.options a, .back { color: #183b31; text-underline-offset: 3px; }
+.remember { display: flex; align-items: center; gap: 8px; }
+.remember input { width: 17px; height: 17px; accent-color: #183b31; }
+.submit { width: 100%; min-height: 50px; border: 0; background: #183b31; color: white; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.submit:disabled { opacity: .65; cursor: wait; }
+.alert, .success { margin: 0 0 18px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+.alert { border-left: 3px solid #a43d35; background: #fbefed; color: #7c2e29; }
+.success { border-left: 3px solid #4c7b5c; background: #eef5ef; color: #31583c; }
+.footnote { margin: 18px 0 0; color: #66756c; font-size: 12px; line-height: 1.5; }
+.back { display: inline-block; margin-top: 18px; font-size: 13px; }
+.loading { align-self: center; justify-self: center; color: #66756c; }
+@media (max-width: 760px) { .page { grid-template-columns: 1fr; } .intro { min-height: 270px; padding: 34px 28px; } .brand { margin-bottom: 36px; } .intro h1 { font-size: 48px; } .formSide { padding: 24px 18px 38px; } }

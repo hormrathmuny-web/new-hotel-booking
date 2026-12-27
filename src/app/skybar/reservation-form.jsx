@@ -1,8 +1,20 @@
 "use client";
 
+<<<<<<< Updated upstream
 import { useState } from "react";
 import styles from "./skybar.module.css";
 import { skybarAreas, skybarClosingTime, skybarOccasions, skybarOpeningTime, skybarSeating } from "@/services/skybar-service";
+=======
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import styles from "./skybar.module.css";
+import { cancelSkybarReservation, createSkybarReservation } from "@/services/skybar-service";
+import { firstErrorMessage } from "@/lib/api";
+import GuestContactFields from "@/components/booking/guest-contact-fields";
+import { CustomerAccess } from "@/components/auth/customer-auth";
+import { getGuestContactErrors, validateGuestContact } from "@/lib/guest-contact";
+>>>>>>> Stashed changes
 
 const money = (value) => "$" + Number(value || 0).toLocaleString("en-US");
 function localToday() {
@@ -11,8 +23,15 @@ function localToday() {
   return date.toISOString().slice(0, 10);
 }
 
+<<<<<<< Updated upstream
 export default function SkybarReservationForm() {
   const [areaId, setAreaId] = useState(skybarAreas[0].id);
+=======
+export default function SkybarReservationForm({ catalog, loadError }) {
+  const router = useRouter();
+  const { areas, occasions, seating: seatingOptions, openingTime, closingTime } = catalog;
+  const [areaId, setAreaId] = useState(areas[0]?.id ?? "");
+>>>>>>> Stashed changes
   const [date, setDate] = useState("");
   const [time, setTime] = useState("18:00");
   const [guests, setGuests] = useState(2);
@@ -48,6 +67,7 @@ export default function SkybarReservationForm() {
       createdAt: new Date().toISOString(),
     };
     try {
+<<<<<<< Updated upstream
       const key = "stayease.skybar-reservations";
       const saved = JSON.parse(window.localStorage.getItem(key) || "[]");
       window.localStorage.setItem(key, JSON.stringify([booking, ...saved]));
@@ -62,13 +82,39 @@ export default function SkybarReservationForm() {
       const key = "stayease.skybar-reservations";
       const saved = JSON.parse(window.localStorage.getItem(key) || "[]").map((item) => item.reference === confirmation.reference ? { ...item, status: "cancelled" } : item);
       window.localStorage.setItem(key, JSON.stringify(saved));
+=======
+      const saved = await createSkybarReservation({
+        guestName: guestContact.name, email: guestContact.email, phone: guestContact.phone,
+        areaId: area.id,
+        date,
+        time,
+        guests: Number(guests),
+        seating,
+        occasion,
+        requests,
+      });
+      router.push(`/payments?service=skybar&reference=${encodeURIComponent(saved.reference)}`);
+    } catch (requestError) {
+      setContactErrors(getGuestContactErrors(requestError));
+      setError(firstErrorMessage(requestError, "Your reservation request could not be saved. Please try again."));
+>>>>>>> Stashed changes
     } finally {
       setConfirmation(null);
     }
   }
 
+<<<<<<< Updated upstream
   return <main className={styles.page}>
     <header className={styles.header}><a className={styles.brand} href="/">STAYEASE <span>HOTEL</span></a><a href="/" className={styles.headerLink}>BACK TO HOTEL</a></header>
+=======
+  if (loadError) return <main className={styles.page}>
+
+    <section className={styles.confirmation}><p className={styles.eyebrow}>SKYBAR</p><h2>We couldn’t load the skybar details.</h2><p>Please refresh the page or try again shortly.</p></section>
+  </main>;
+
+  return <CustomerAccess service="skybar reservation"><main className={styles.page}>
+
+>>>>>>> Stashed changes
     <section className={styles.hero}>
       <div className={styles.heroPhoto} /><div className={styles.heroShade} />
       <div className={styles.heroCopy}><p className={styles.eyebrow}>HIGH ABOVE THE EVERYDAY</p><h1>Meet me<br />at <em>the rooftop.</em></h1><p>Golden-hour cocktails, city lights and a table with a view. Make an evening of it at the StayEase Skybar.</p><a className={styles.heroLink} href="#reservation">FIND YOUR PLACE <span>↓</span></a></div>
@@ -104,6 +150,11 @@ export default function SkybarReservationForm() {
         </form>
       </section>
     </>}
+<<<<<<< Updated upstream
     <footer className={styles.footer}><a className={styles.brand} href="/">STAYEASE <span>HOTEL</span></a><span>Evenings look good from here.</span><a href="/">Return to homepage ↑</a></footer>
   </main>;
+=======
+
+  </main></CustomerAccess>;
+>>>>>>> Stashed changes
 }

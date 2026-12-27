@@ -1,8 +1,20 @@
 "use client";
 
+<<<<<<< Updated upstream
 import { useMemo, useState } from "react";
 import styles from "./halls.module.css";
 import { hallCatering, hallDepositPercent, hallEquipment, hallEventTypes, hallPackages, hallSeating, hallVenues } from "@/services/hall-service";
+=======
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import styles from "./halls.module.css";
+import { cancelHallRequest, createHallRequest } from "@/services/hall-service";
+import { firstErrorMessage } from "@/lib/api";
+import GuestContactFields from "@/components/booking/guest-contact-fields";
+import { CustomerAccess } from "@/components/auth/customer-auth";
+import { getGuestContactErrors, validateGuestContact } from "@/lib/guest-contact";
+>>>>>>> Stashed changes
 
 const currency = (value) => "$" + Number(value || 0).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 const today = () => {
@@ -11,9 +23,17 @@ const today = () => {
   return date.toISOString().slice(0, 10);
 };
 
+<<<<<<< Updated upstream
 export default function HallBookingForm() {
   const [venueId, setVenueId] = useState(hallVenues[0].id);
   const [eventType, setEventType] = useState(hallEventTypes[0]);
+=======
+export default function HallBookingForm({ catalog, loadError }) {
+  const router = useRouter();
+  const { venues, equipment: equipmentOptions, catering: cateringOptions, packages, eventTypes, seating: seatingOptions, depositPercent } = catalog;
+  const [venueId, setVenueId] = useState(venues[0]?.id ?? "");
+  const [eventType, setEventType] = useState(eventTypes[0] ?? "");
+>>>>>>> Stashed changes
   const [eventDate, setEventDate] = useState("");
   const [startTime, setStartTime] = useState("10:00");
   const [duration, setDuration] = useState(4);
@@ -65,12 +85,42 @@ export default function HallBookingForm() {
       createdAt: new Date().toISOString(),
     };
     try {
+<<<<<<< Updated upstream
       const key = "stayease.hall-requests";
       const existing = JSON.parse(window.localStorage.getItem(key) || "[]");
       window.localStorage.setItem(key, JSON.stringify([saved, ...existing]));
       setRequest(saved);
     } catch {
       setError("Your browser could not save this request. Please check your storage settings and try again.");
+=======
+      const saved = await createHallRequest({
+        guestName: guestContact.name,
+        email: guestContact.email,
+        phone: guestContact.phone,
+        requestType,
+        venueId: venue.id,
+        eventType,
+        eventDate,
+        startTime,
+        duration: Number(duration),
+        guests: Number(guests),
+        seating,
+        equipment,
+        cateringId: Number(cateringId),
+        packageId: Number(packageId),
+        notes,
+      });
+      if (requestType === "booking") {
+        router.push(`/payments?service=hall&reference=${encodeURIComponent(saved.reference)}`);
+      } else {
+        setRequest(saved);
+      }
+    } catch (requestError) {
+      setContactErrors(getGuestContactErrors(requestError));
+      setError(firstErrorMessage(requestError, "Your event request could not be saved. Please try again."));
+    } finally {
+      setSubmitting(false);
+>>>>>>> Stashed changes
     }
   }
 
@@ -98,6 +148,7 @@ export default function HallBookingForm() {
   );
 
   return (
+    <CustomerAccess service="hall booking">
     <main className={styles.page}>
       <header className={styles.header}><a className={styles.brand} href="/">STAYEASE <span>HOTEL</span></a><a href="/" className={styles.headerLink}>BACK TO HOTEL</a></header>
       <section className={styles.hero}>
@@ -137,5 +188,6 @@ export default function HallBookingForm() {
       </section>
       <footer className={styles.footer}><a className={styles.brand} href="/">STAYEASE <span>HOTEL</span></a><span>Thoughtful stays, thoughtfully hosted.</span><a href="/">Return to homepage ↑</a></footer>
     </main>
+    </CustomerAccess>
   );
 }
